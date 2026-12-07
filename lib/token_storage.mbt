@@ -16,7 +16,7 @@ pub struct InMemoryTokenStorage {
 ///|
 /// Create a new in-memory token storage instance
 pub fn new_in_memory_storage() -> InMemoryTokenStorage {
-  { token: None }
+  { token: None, }
 }
 
 ///|
@@ -25,7 +25,7 @@ pub fn InMemoryTokenStorage::save(
   _self : InMemoryTokenStorage,
   token : TokenManager,
 ) -> InMemoryTokenStorage {
-  { token: Some(token) }
+  { token: Some(token), }
 }
 
 ///|
@@ -44,7 +44,7 @@ pub fn InMemoryTokenStorage::load(
 pub fn InMemoryTokenStorage::clear(
   _self : InMemoryTokenStorage,
 ) -> InMemoryTokenStorage {
-  { token: None }
+  { token: None, }
 }
 
 ///|

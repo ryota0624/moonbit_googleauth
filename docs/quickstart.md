@@ -9,21 +9,19 @@ Get started with MoonBit Google OAuth2 authentication in 5 minutes.
 
 ## 1. Setup Your MoonBit Project
 
-Add dependencies to `moon.mod.json`:
+Add dependencies to `moon.mod`:
 
-```json
-{
-  "deps": {
-    "ryota0624/googleauth": "0.1.0",
-    "ryota0624/oauth2": "0.1.2",
-    "mizchi/x": "0.1.3"
-  }
+```
+import {
+  "ryota0624/googleauth@0.2.0",
+  "ryota0624/oauth2@0.2.3",
+  "mizchi/x@0.8.1",
 }
 ```
 
 Update `lib/moon.pkg`:
 
-```json
+```
 import {
   "ryota0624/googleauth",
   "ryota0624/oauth2",

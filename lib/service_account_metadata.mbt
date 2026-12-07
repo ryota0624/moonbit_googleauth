@@ -6,7 +6,7 @@
 /// Metadata Server から取得したトークンレスポンス
 pub struct MetadataTokenResponse {
   access_token : String
-  expires_in : Int
+  expires_in : Int32
   token_type : String
 }
 
@@ -18,10 +18,10 @@ pub struct MetadataTokenResponse {
 /// MetadataTokenResponseのコンストラクタ
 pub fn new_metadata_token_response(
   access_token : String,
-  expires_in : Int,
+  expires_in : Int32,
   token_type : String,
 ) -> MetadataTokenResponse {
-  MetadataTokenResponse::{ access_token, expires_in, token_type }
+  MetadataTokenResponse::{ access_token, expires_in, token_type, }
 }
 
 ///|
