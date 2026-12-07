@@ -30,7 +30,7 @@ pub struct AuthorizedUserCredentials {
 /// Metadata Server 設定
 pub struct MetadataServerConfig {
   base_url : String
-  timeout_ms : Int
+  timeout_ms : Int32
 }
 
 ///|
@@ -39,13 +39,27 @@ pub struct MetadataServerConfig {
 
 ///|
 /// Application Default Credentials (ADC) 関連エラー
+#derive(Debug, Eq)
 pub enum AdcError {
   EnvironmentVariableNotSet
   InvalidJson(String)
   MissingField(String)
   IoCCError(String)
   WellKnownLocationNotFound
-} derive(Show)
+}
+
+///|
+pub impl Show for AdcError with fn output(self, logger) {
+  match self {
+    EnvironmentVariableNotSet =>
+      logger.write_string("EnvironmentVariableNotSet")
+    InvalidJson(msg) => logger.write_string("InvalidJson: \{msg}")
+    MissingField(field) => logger.write_string("MissingField: \{field}")
+    IoCCError(msg) => logger.write_string("IoCCError: \{msg}")
+    WellKnownLocationNotFound =>
+      logger.write_string("WellKnownLocationNotFound")
+  }
+}
 
 ///|
 /// Metadata Server 関連エラー

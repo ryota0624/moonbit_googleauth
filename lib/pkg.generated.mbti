@@ -2,6 +2,7 @@
 package "ryota0624/googleauth/lib"
 
 import {
+  "moonbitlang/core/debug",
   "ryota0624/oauth2",
 }
 
@@ -64,15 +65,15 @@ pub fn new_file_storage(String) -> FileTokenStorage
 
 pub fn new_in_memory_storage() -> InMemoryTokenStorage
 
-pub fn new_metadata_token_response(String, Int, String) -> MetadataTokenResponse
+pub fn new_metadata_token_response(String, Int32, String) -> MetadataTokenResponse
 
-pub fn new_token_manager(String, Int, String) -> TokenManager
+pub fn new_token_manager(String, Int32, String) -> TokenManager
 
-pub fn new_token_manager_from_response(TokenResponse, Int) -> TokenManager
+pub fn new_token_manager_from_response(TokenResponse, Int32) -> TokenManager
 
-pub fn new_token_manager_with_timestamp(String, Int, Int, String) -> TokenManager
+pub fn new_token_manager_with_timestamp(String, Int32, Int32, String) -> TokenManager
 
-pub fn new_token_response(String, Int, String, String?) -> TokenResponse
+pub fn new_token_response(String, Int32, String, String?) -> TokenResponse
 
 pub fn parse_authorized_user_key(String) -> Result[AuthorizedUserCredentials, AdcError]
 
@@ -133,13 +134,15 @@ pub fn validate_credentials(ServiceAccountCredentials) -> Result[Unit, AdcError]
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub enum AdcError {
   EnvironmentVariableNotSet
   InvalidJson(String)
   MissingField(String)
   IoCCError(String)
   WellKnownLocationNotFound
-} derive(Show)
+}
+pub impl Show for AdcError
 
 pub enum AuthCredentialsType {
   ServiceAccount
@@ -176,9 +179,9 @@ pub struct GoogleApiClient {
   token_manager : TokenManager?
 }
 pub async fn GoogleApiClient::authenticate(Self) -> Result[Self, AuthenticationError]
-pub fn GoogleApiClient::get_valid_token(Self, Int) -> Result[String, AuthenticationError]
+pub fn GoogleApiClient::get_valid_token(Self, Int32) -> Result[String, AuthenticationError]
 pub fn GoogleApiClient::is_authenticated(Self) -> Bool
-pub async fn GoogleApiClient::refresh_token_if_needed(Self, Int) -> Result[Self, AuthenticationError]
+pub async fn GoogleApiClient::refresh_token_if_needed(Self, Int32) -> Result[Self, AuthenticationError]
 
 pub struct GoogleAuthClient {
   auth_type : AuthCredentialsType
@@ -216,12 +219,12 @@ pub enum MetadataError {
 
 pub struct MetadataServerConfig {
   base_url : String
-  timeout_ms : Int
+  timeout_ms : Int32
 }
 
 pub struct MetadataTokenResponse {
   access_token : String
-  expires_in : Int
+  expires_in : Int32
   token_type : String
 }
 
@@ -240,24 +243,24 @@ pub struct ServiceAccountCredentials {
 
 pub struct TokenManager {
   access_token : String
-  expires_in : Int
-  issued_at_offset : Int
+  expires_in : Int32
+  issued_at_offset : Int32
   token_type : String
-  issued_at_timestamp : Int?
+  issued_at_timestamp : Int32?
 }
-pub fn TokenManager::get_expiry_timestamp(Self) -> Int?
-pub fn TokenManager::get_issued_at_timestamp(Self) -> Int?
+pub fn TokenManager::get_expiry_timestamp(Self) -> Int32?
+pub fn TokenManager::get_issued_at_timestamp(Self) -> Int32?
 pub fn TokenManager::get_token(Self) -> String
-pub fn TokenManager::is_expired(Self, Int) -> Bool
-pub fn TokenManager::is_expired_at_timestamp(Self, Int) -> Bool
-pub fn TokenManager::needs_refresh(Self, Int) -> Bool
-pub fn TokenManager::needs_refresh_at_timestamp(Self, Int) -> Bool
-pub fn TokenManager::remaining_seconds(Self, Int) -> Int
-pub fn TokenManager::remaining_seconds_at_timestamp(Self, Int) -> Int
+pub fn TokenManager::is_expired(Self, Int32) -> Bool
+pub fn TokenManager::is_expired_at_timestamp(Self, Int32) -> Bool
+pub fn TokenManager::needs_refresh(Self, Int32) -> Bool
+pub fn TokenManager::needs_refresh_at_timestamp(Self, Int32) -> Bool
+pub fn TokenManager::remaining_seconds(Self, Int32) -> Int32
+pub fn TokenManager::remaining_seconds_at_timestamp(Self, Int32) -> Int32
 
 pub struct TokenResponse {
   access_token : String
-  expires_in : Int
+  expires_in : Int32
   token_type : String
   scope : String?
 }
@@ -271,4 +274,3 @@ pub enum TokenStorageError {
 // Type aliases
 
 // Traits
-

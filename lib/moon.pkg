@@ -4,7 +4,10 @@ import {
   "mizchi/x/sys",
   "mizchi/x/http",
   "moonbitlang/core/json",
-  "moonbitlang/core/test",
 }
+
+import {
+  "moonbitlang/core/test",
+} for "test"
 
 warnings = "-0067"

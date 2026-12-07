@@ -19,7 +19,7 @@ async fn main {
       println(
         "Error: Failed to load credentials. Make sure you have run: gcloud auth application-default login",
       )
-      println("  Detail: " + err.to_string())
+      println("  Detail: \{err}")
       return
     }
   }
@@ -31,14 +31,14 @@ async fn main {
   let creds = match @lib.parse_authorized_user_key(json_str) {
     Ok(c) => c
     Err(err) => {
-      println("Error: Failed to parse credentials: " + err.to_string())
+      println("Error: Failed to parse credentials: \{err}")
       return
     }
   }
   match @lib.validate_authorized_user_credentials(creds) {
     Ok(_) => ()
     Err(err) => {
-      println("Error: Invalid credentials: " + err.to_string())
+      println("Error: Invalid credentials: \{err}")
       return
     }
   }
@@ -50,11 +50,11 @@ async fn main {
   let access_token = match @lib.exchange_refresh_token(creds) {
     Ok(token) => token
     Err(err) => {
-      println("Error: Token exchange failed: " + err.to_string())
+      println("Error: Token exchange failed: \{err}")
       return
     }
   }
-  let token_preview = access_token[:10].to_string() + "..."
+  let token_preview = access_token[:10].to_owned() + "..."
   println("  Access token obtained: " + token_preview)
   println("")
 
@@ -68,7 +68,7 @@ async fn main {
     headers~,
   ) catch {
     err => {
-      println("Error: Userinfo request failed: " + err.to_string())
+      println("Error: Userinfo request failed: \{err}")
       return
     }
   }
@@ -82,7 +82,7 @@ async fn main {
   }
   let body_text = body.text() catch {
     err => {
-      println("Error: Failed to read response: " + err.to_string())
+      println("Error: Failed to read response: \{err}")
       return
     }
   }
@@ -124,7 +124,7 @@ async fn main {
   let projects_url = "https://cloudresourcemanager.googleapis.com/v1/projects"
   let (proj_response, proj_body) = @http.get(projects_url, headers~) catch {
     err => {
-      println("Error: Projects request failed: " + err.to_string())
+      println("Error: Projects request failed: \{err}")
       return
     }
   }
@@ -138,7 +138,7 @@ async fn main {
   }
   let proj_body_text = proj_body.text() catch {
     err => {
-      println("Error: Failed to read response: " + err.to_string())
+      println("Error: Failed to read response: \{err}")
       return
     }
   }

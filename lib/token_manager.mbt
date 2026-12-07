@@ -9,10 +9,10 @@
 /// Token manager for tracking access token validity and expiry
 pub struct TokenManager {
   access_token : String
-  expires_in : Int
-  issued_at_offset : Int
+  expires_in : Int32
+  issued_at_offset : Int32
   token_type : String
-  issued_at_timestamp : Int? // Unix timestamp (seconds since epoch)
+  issued_at_timestamp : Int32? // Unix timestamp (seconds since epoch)
 }
 
 ///|
@@ -22,7 +22,7 @@ pub struct TokenManager {
 /// access token and optional metadata like expiry time.
 pub struct TokenResponse {
   access_token : String
-  expires_in : Int // Token lifetime in seconds
+  expires_in : Int32 // Token lifetime in seconds
   token_type : String // Typically "Bearer"
   scope : String? // Granted scopes (optional)
 }
@@ -31,18 +31,18 @@ pub struct TokenResponse {
 /// Create a TokenResponse (for testing and response parsing)
 pub fn new_token_response(
   access_token : String,
-  expires_in : Int,
+  expires_in : Int32,
   token_type : String,
   scope : String?,
 ) -> TokenResponse {
-  { access_token, expires_in, token_type, scope }
+  { access_token, expires_in, token_type, scope, }
 }
 
 ///|
 /// Create a new TokenManager instance (offset-based, backward compatible)
 pub fn new_token_manager(
   access_token : String,
-  expires_in : Int,
+  expires_in : Int32,
   token_type : String,
 ) -> TokenManager {
   {
@@ -64,8 +64,8 @@ pub fn new_token_manager(
 /// - `token_type`: Token type (typically "Bearer")
 pub fn new_token_manager_with_timestamp(
   access_token : String,
-  expires_in : Int,
-  issued_at_timestamp : Int,
+  expires_in : Int32,
+  issued_at_timestamp : Int32,
   token_type : String,
 ) -> TokenManager {
   {
@@ -83,7 +83,7 @@ pub fn new_token_manager_with_timestamp(
 /// Token is considered expired when: current_time_offset >= issued_at_offset + expires_in
 pub fn TokenManager::is_expired(
   self : TokenManager,
-  current_time_offset : Int,
+  current_time_offset : Int32,
 ) -> Bool {
   current_time_offset >= self.issued_at_offset + self.expires_in
 }
@@ -94,7 +94,7 @@ pub fn TokenManager::is_expired(
 /// Returns true when remaining time < 300 seconds
 pub fn TokenManager::needs_refresh(
   self : TokenManager,
-  current_time_offset : Int,
+  current_time_offset : Int32,
 ) -> Bool {
   let remaining = self.remaining_seconds(current_time_offset)
   remaining < 300 && remaining >= 0
@@ -112,8 +112,8 @@ pub fn TokenManager::get_token(self : TokenManager) -> String {
 /// Returns negative value if already expired
 pub fn TokenManager::remaining_seconds(
   self : TokenManager,
-  current_time_offset : Int,
-) -> Int {
+  current_time_offset : Int32,
+) -> Int32 {
   self.issued_at_offset + self.expires_in - current_time_offset
 }
 
@@ -123,7 +123,7 @@ pub fn TokenManager::remaining_seconds(
 /// Token is considered expired when: current_timestamp >= issued_at_timestamp + expires_in
 pub fn TokenManager::is_expired_at_timestamp(
   self : TokenManager,
-  current_timestamp : Int,
+  current_timestamp : Int32,
 ) -> Bool {
   match self.issued_at_timestamp {
     Some(issued_timestamp) =>
@@ -141,7 +141,7 @@ pub fn TokenManager::is_expired_at_timestamp(
 /// Returns true when remaining time < 300 seconds
 pub fn TokenManager::needs_refresh_at_timestamp(
   self : TokenManager,
-  current_timestamp : Int,
+  current_timestamp : Int32,
 ) -> Bool {
   let remaining = self.remaining_seconds_at_timestamp(current_timestamp)
   remaining < 300 && remaining >= 0
@@ -153,8 +153,8 @@ pub fn TokenManager::needs_refresh_at_timestamp(
 /// Returns negative value if already expired
 pub fn TokenManager::remaining_seconds_at_timestamp(
   self : TokenManager,
-  current_timestamp : Int,
-) -> Int {
+  current_timestamp : Int32,
+) -> Int32 {
   match self.issued_at_timestamp {
     Some(issued_timestamp) =>
       issued_timestamp + self.expires_in - current_timestamp
@@ -167,13 +167,13 @@ pub fn TokenManager::remaining_seconds_at_timestamp(
 
 ///|
 /// Get the timestamp when token was issued (if available)
-pub fn TokenManager::get_issued_at_timestamp(self : TokenManager) -> Int? {
+pub fn TokenManager::get_issued_at_timestamp(self : TokenManager) -> Int32? {
   self.issued_at_timestamp
 }
 
 ///|
 /// Get expiry timestamp (if token has timestamp info)
-pub fn TokenManager::get_expiry_timestamp(self : TokenManager) -> Int? {
+pub fn TokenManager::get_expiry_timestamp(self : TokenManager) -> Int32? {
   match self.issued_at_timestamp {
     Some(ts) => Some(ts + self.expires_in)
     None => None
@@ -191,7 +191,7 @@ pub fn TokenManager::get_expiry_timestamp(self : TokenManager) -> Int? {
 /// - `issued_at_timestamp`: Unix timestamp when token was issued
 pub fn new_token_manager_from_response(
   response : TokenResponse,
-  issued_at_timestamp : Int,
+  issued_at_timestamp : Int32,
 ) -> TokenManager {
   {
     access_token: response.access_token,

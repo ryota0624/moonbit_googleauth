@@ -16,7 +16,7 @@ pub struct GoogleApiClient {
 ///
 /// Client starts in unauthenticated state. Call authenticate() to obtain a token.
 pub fn new_api_client(auth_client : GoogleAuthClient) -> GoogleApiClient {
-  { auth_client, token_manager: None }
+  { auth_client, token_manager: None, }
 }
 
 ///|
@@ -25,7 +25,7 @@ pub fn new_api_client_with_token(
   auth_client : GoogleAuthClient,
   token_manager : TokenManager,
 ) -> GoogleApiClient {
-  { auth_client, token_manager: Some(token_manager) }
+  { auth_client, token_manager: Some(token_manager), }
 }
 
 ///|
@@ -54,7 +54,7 @@ pub async fn GoogleApiClient::authenticate(
       // Assume 3600 seconds (1 hour) default expiry for now
       // Phase 3 will extract this from response metadata
       let manager = new_token_manager(token, 3600, "Bearer")
-      Ok({ auth_client: self.auth_client, token_manager: Some(manager) })
+      Ok({ auth_client: self.auth_client, token_manager: Some(manager), })
     }
     Err(err) => Err(err)
   }
@@ -71,7 +71,7 @@ pub async fn GoogleApiClient::authenticate(
 /// - Err(AuthenticationError): If not authenticated or token expired
 pub fn GoogleApiClient::get_valid_token(
   self : GoogleApiClient,
-  current_time_offset : Int,
+  current_time_offset : Int32,
 ) -> Result[String, AuthenticationError] {
   match self.token_manager {
     Some(manager) =>
@@ -95,7 +95,7 @@ pub fn GoogleApiClient::get_valid_token(
 /// - Err(AuthenticationError): If refresh fails
 pub async fn GoogleApiClient::refresh_token_if_needed(
   self : GoogleApiClient,
-  current_time_offset : Int,
+  current_time_offset : Int32,
 ) -> Result[GoogleApiClient, AuthenticationError] {
   match self.token_manager {
     Some(manager) =>

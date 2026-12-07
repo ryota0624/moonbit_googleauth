@@ -229,7 +229,7 @@ pub fn new_authorized_user_credentials(
   client_secret : String,
   refresh_token : String,
 ) -> AuthorizedUserCredentials {
-  AuthorizedUserCredentials::{ type_, client_id, client_secret, refresh_token }
+  AuthorizedUserCredentials::{ type_, client_id, client_secret, refresh_token, }
 }
 
 ///|
